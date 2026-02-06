@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@400;600;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Dark Theme Default */
+  --background: 270 60% 5%;
+  --foreground: 210 20% 98%;
+
+  --card: 270 50% 10%;
+  --card-foreground: 210 20% 98%;
+  --popover: 270 50% 10%;
+  --popover-foreground: 210 20% 98%;
+
+  --primary: 48 100% 50%; /* Neon Gold */
+  --primary-foreground: 270 60% 5%;
+
+  --secondary: 340 100% 50%; /* Neon Red */
+  --secondary-foreground: 210 20% 98%;
+
+  --muted: 270 30% 20%;
+  --muted-foreground: 215 20% 65%;
+
+  --accent: 260 100% 60%; /* Neon Purple */
+  --accent-foreground: 210 20% 98%;
+
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 20% 98%;
+
+  --border: 270 30% 20%;
+  --input: 270 30% 20%;
+  --ring: 48 100% 50%;
+
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground;
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5), 0 0 20px rgba(255, 215, 0, 0.3);
+  }
+  .text-glow-red {
+    text-shadow: 0 0 10px rgba(255, 0, 85, 0.5), 0 0 20px rgba(255, 0, 85, 0.3);
+  }
+  .glass-card {
+    @apply bg-black/40 backdrop-blur-md border border-white/10 shadow-xl;
+  }
+  .neon-border {
+    box-shadow: 0 0 10px theme('colors.primary.DEFAULT'), inset 0 0 5px theme('colors.primary.DEFAULT');
+  }
+}
